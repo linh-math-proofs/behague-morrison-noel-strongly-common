@@ -1,0 +1,42 @@
+name = "behague_strongly_common"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Defs", "Analytic", "Common", "CycleTrace", "Witness", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "Analytic"
+roots = ["Analytic"]
+
+[[lean_lib]]
+name = "Common"
+roots = ["Common"]
+
+[[lean_lib]]
+name = "CycleTrace"
+roots = ["CycleTrace"]
+
+[[lean_lib]]
+name = "Witness"
+roots = ["Witness"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

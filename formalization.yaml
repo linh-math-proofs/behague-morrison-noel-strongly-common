@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles (Behague, Morrison, and Noel Question 8.2)"
+  description: >-
+    Complete, sorry-free Lean 4 / Mathlib formalization resolving Question 8.2 of Behague, Morrison,
+    and Noel ("Strongly Common Graphs", SIAM J. Discrete Math. 38(3), 2024, 2335–2360; arXiv:2307.03788)
+    affirmatively: the disjoint union C_4 ⊔ C_9 (and more generally C_4 ⊔ C_m for odd m >= 9) is a
+    non-bipartite graph with no isolated vertices, not isomorphic to an odd cycle, that is strongly
+    common over uniform step graphons.
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C50"]
+
+sources:
+  - title: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles: An Answer to a Question of Behague, Morrison, and Noel"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linhle123/behague-morrison-noel-strongly-common"
+    type: "original-proof"
+    location: "https://github.com/linhle123/behague-morrison-noel-strongly-common/blob/main/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying 1-2 page mathematical note NOTE.pdf at the repository root."
+    license: "Apache-2.0"
+  - title: "Strongly Common Graphs"
+    authors:
+      - "Natalie Behague"
+      - "Natasha Morrison"
+      - "Jonathan A. Noel"
+    id: "doi:10.1137/23M1625342"
+    type: "paper"
+    location: "https://arxiv.org/abs/2307.03788"
+    relationship: "background"
+    note: "SIAM J. Discrete Math. 38(3) (2024), 2335–2360. Poses Question 8.2."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete, sorry-free Lean 4 proof over Mathlib alone (axioms propext, Classical.choice, Quot.sound)
+    settling BehagueMorrisonNoel230703788.main_target with answer = true via C_4 ⊔ C_9.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted spectral/graphon proof search and Lean 4.35.0 formalization verified with Comparator and NanoDa."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Mechanically verified with lake build, leanchecker, and Comparator + NanoDa."
+
+fidelity:
+  divergences: "By L^1-density of uniform step graphons for homomorphism densities of finite simple graphs, strong commonality is formalized equivalently over arbitrary N-step symmetric graphons (N >= 1)."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against Behague, Morrison, and Noel (SIDMA 2024, Section 8, Question 8.2)."
+
+alignment:
+  namespace: "BehagueMorrisonNoel230703788"
+  statements:
+    - source: "Question 8.2: existence of a non-bipartite strongly common graph with no isolated vertices other than an odd cycle"
+      lean: "BehagueMorrisonNoel230703788.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved affirmatively (answer = true) in Solution.lean using witness = C_4 ⊔ C_9."
+
+acknowledgements: >-
+  Question 8.2 was posed by Natalie Behague, Natasha Morrison, and Jonathan A. Noel (2024). Built on
+  Lean 4 and Mathlib.
