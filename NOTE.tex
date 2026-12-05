@@ -1,83 +1,388 @@
-\documentclass[11pt,reqno]{amsart}
-\usepackage[margin=1in]{geometry}
+\documentclass[reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage{amssymb,mathtools,microtype}
 \usepackage{enumitem}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
 \hypersetup{
   pdftitle={Non-Bipartite Strongly Common Graphs Beyond Odd Cycles: An Answer to a Question of Behague, Morrison, and Noel},
   pdfauthor={Linh V. H. Le}
 }
 
 \newtheorem{theorem}{Theorem}
-\setlength{\emergencystretch}{1.5em}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ones}{\mathbf{1}}
 
 \title[Strongly Common Graphs Beyond Odd Cycles]{Non-Bipartite Strongly Common Graphs Beyond Odd Cycles: An Answer to a Question of Behague, Morrison, and Noel}
 \author{Linh V. H. Le}
 \email{vhlinhle@gmail.com}
-\subjclass[2020]{05C35, 05C55, 05C60}
+\date{December 2026}
+\subjclass[2020]{05C35, 05C50, 05C55}
 
 \begin{document}
 
 \begin{abstract}
-Behague, Morrison, and Noel (\emph{SIAM J.\ Discrete Math.} 38(3), 2024, Question~8.2) asked whether there exists a non-bipartite strongly common graph that is not isomorphic to an odd cycle. We answer this question in the affirmative by proving that the disjoint union $C_4 \sqcup C_m$ is strongly common for every odd integer $m \ge 9$, giving the first non-bipartite strongly common graphs beyond single odd cycles, alongside a three-line trace-derivative proof of the Kim--Lee odd-cycle inequality.
+In \emph{SIAM J.\ Discrete Math.} 38(3) (2024) (\texttt{arXiv:2307.03788}), Behague, Morrison, and Noel asked (Question~8.2) whether there exists a non-bipartite strongly common graph that is not isomorphic to an odd cycle. We answer this question in the affirmative by proving that for every odd integer $m \ge 9$, the disjoint union $C_4 \sqcup C_m$ satisfies $t(C_4 \sqcup C_m, W) + t(C_4 \sqcup C_m, 1 - W) \ge t(K_2, W)^{m+4} + t(K_2, 1 - W)^{m+4}$ for every graphon~$W$.
 \end{abstract}
 
 \maketitle
 
-A \emph{graphon} is a symmetric measurable function $W \colon [0,1]^2 \to [0,1]$. For a finite simple graph $H$ with $e(H) = |E(H)|$ edges and vertex set $V(H)$, its \emph{homomorphism density} in $W$ is $t(H, W) := \int_{[0,1]^{V(H)}} \prod_{uv \in E(H)} W(x_u, x_v) \prod_{v \in V(H)} dx_v$, with edge density $p := t(K_2, W) = \int_{[0,1]^2} W$ and $t(K_2, 1 - W) = 1 - p$. Following Behague, Morrison, and Noel~\cite[Definition~1.3]{BMN24}, a graph $H$ with $e(H) \ge 1$ (and no isolated vertices) is \emph{strongly common} if $t(H, W) + t(H, 1 - W) \ge p^{e(H)} + (1 - p)^{e(H)}$ for every graphon $W$; they asked~\cite[Question~8.2]{BMN24} whether there exists a non-bipartite strongly common graph not isomorphic to an odd cycle.
+\section{Introduction and main result}
 
-\begin{theorem}
-For every odd integer $m \ge 9$, the disjoint union $H_m := C_4 \sqcup C_m$ ($2$-regular, non-bipartite, disconnected, $e(H_m) = m + 4$) is strongly common; in particular, $H_9 = C_4 \sqcup C_9$ answers~\cite[Question~8.2]{BMN24} in the affirmative.
+All graphs in this note are finite, simple, and undirected. For a graph $H = (V(H), E(H))$, write $v(H) := |V(H)|$ and $e(H) := |E(H)|$; a graph $H$ is \emph{non-empty} if $e(H) \ge 1$. For $k \ge 3$, $C_k$ denotes the cycle on $\mathbb{Z}/k\mathbb{Z} = \{0,1,\dots,k-1\}$ with edge set $\bigl\{\{i, i+1\} : i \in \mathbb{Z}/k\mathbb{Z}\bigr\}$, and $F_1 \sqcup F_2$ denotes the vertex-disjoint union of $F_1$ and $F_2$.
+
+A \emph{kernel} is a bounded Lebesgue-measurable function $U \colon [0,1]^2 \to \mathbb{R}$ satisfying $U(x,y) = U(y,x)$ for all $(x,y) \in [0,1]^2$, and a \emph{graphon} is a kernel $W$ taking values in $[0,1]$; its complement $1 - W$ is again a graphon. The \emph{homomorphism density} of a graph $H$ in a kernel $U$ is
+\[
+  t(H, U) := \int_{[0,1]^{V(H)}} \prod_{uv \in E(H)} U(x_u, x_v) \prod_{v \in V(H)} dx_v,
+\]
+with respect to Lebesgue measure on $[0,1]^{V(H)}$. For $K_2$, $t(K_2, W) = \int_{[0,1]^2} W(x,y)\,dx\,dy$ is the edge density of $W$, and $t(K_2, 1 - W) = 1 - t(K_2, W)$. Following Behague, Morrison, and Noel~\cite[Definition~1.3]{BMN24}, a non-empty graph $H$ is \emph{strongly common} if
+\begin{equation}\label{eq:sc}
+  t(H, W) + t(H, 1 - W) \;\ge\; t(K_2, W)^{e(H)} + t(K_2, 1 - W)^{e(H)}
+\end{equation}
+for every graphon $W$. In~\cite[Question~8.2]{BMN24}, Behague, Morrison, and Noel asked whether there exists a non-bipartite strongly common graph $H$ (without isolated vertices) that is not isomorphic to an odd cycle. (Excluding isolated vertices is implicit in~\cite[Section~8]{BMN24}, where the strongly common graphs of odd girth are identified with the odd cycles: adding an isolated vertex leaves $e(H)$, $t(H, W)$, and bipartiteness unchanged.)
+
+\begin{theorem}\label{thm:main}
+For every odd integer $m \ge 9$, the graph $H_m := C_4 \sqcup C_m$ has no isolated vertices, is non-bipartite, is not isomorphic to any odd cycle, and is strongly common. In particular, $H_9 = C_4 \sqcup C_9$ ($13$ vertices, $13$ edges) answers Question~8.2 of~\cite{BMN24} in the affirmative.
 \end{theorem}
 
-\begin{proof}
-By $L^1$-density of uniform step graphons and the Counting Lemma, fix a uniform $N$-step graphon $W$ ($N \ge 1$) with symmetric step values $(W_{ij}) \in [0,1]^{N \times N}$ (diagonal allowed), and put $A = (\tfrac{1}{N}W_{ij})$, unit vector $u = N^{-1/2}\mathbf{1}$, $J = uu^{\mathsf T}$, and $B = J - A = (\tfrac{1}{N}(1 - W_{ij}))$. Then $p := t(K_2, W) = u^{\mathsf T}Au$, $q := t(K_2, 1 - W) = u^{\mathsf T}Bu = 1 - p$, and $t(C_k, W) = \operatorname{tr}(A^k)$ for $k \ge 3$. With $a_k = \operatorname{tr}(A^k)$ and $b_k = \operatorname{tr}(B^k)$, multiplicativity over disjoint unions reduces strong commonality of $H_m$ to
-\[
-  a_4 a_m + b_4 b_m \;\ge\; p^{m+4} + q^{m+4}.
-\]
+Independently, a Proofs and People project led by Behague with Noel~\cite{PP31} investigates strong commonness of large twin blow-ups of an edge in triangle-free graphs, addressing Questions~8.2 and~8.3 of~\cite{BMN24} for connected graphs.
 
-\begin{enumerate}[leftmargin=*,itemsep=4pt,topsep=3pt]
-\item \textbf{Odd-cycle coupling.}
-By~\cite{KL24} (quoted as~\cite[Theorem~2.8]{BMN24}), $a_m + b_m \ge p^m + q^m$. (Short self-contained proof: for $M_x = xJ - A$, the product rule and trace cyclicity give $\tfrac{d}{dx}\operatorname{tr}(M_x^m) = m\operatorname{tr}(JM_x^{m-1}) = m\,u^{\mathsf T}M_x^{m-1}u \ge m(u^{\mathsf T}M_x u)^{m-1} = m(x - p)^{m-1}$ by Jensen ($m - 1$ even) in an orthonormal eigenbasis $\{v_j\}$ of $M_x$ with unit-sum weights $(u^{\mathsf T}v_j)^2$; integrating on $[0,1]$ gives $b_m + a_m = \operatorname{tr}(M_1^m) - \operatorname{tr}(M_0^m) \ge q^m + p^m$ as $m$ is odd.)
+\section{Reduction to uniform step graphons and matrix traces}
 
-\item \textbf{Least eigenvalue $\ge -\tfrac{1}{2}$ and $C_4$-surplus bounds.}
-For symmetric $U \in [0,1]^{N \times N}$ and $f \in \mathbb{R}^N$, the pointwise bound $U_{ij}f_i f_j \ge \tfrac{1}{2}(f_i f_j - |f_i||f_j|)$ sums to $f^{\mathsf T}Uf \ge \tfrac{1}{2}(\sum_i f_i)^2 - \tfrac{1}{2}(\sum_i |f_i|)^2 \ge -\tfrac{N}{2}\|f\|_2^2$. Taking $U = (1 - W_{ij})$, every eigenvalue $\mu_j$ of $B$ satisfies $\mu_j \ge -\tfrac{1}{2}$, while $\mu_1 := \lambda_{\max}(B) \ge u^{\mathsf T}Bu = q \ge 0$ (so $b_4 \ge \mu_1^4 \ge q^4$, symmetrically $a_4 \ge p^4$, and $a_m, b_m \ge 0$ as $A, B \ge 0$). For $k \in \{2,4\}$, $\phi_k(\mu) := \mu^k(\mu^{m-k} + 2^{-(m-k)}) \ge 0$ on $[-\tfrac{1}{2}, \infty)$ and increases on $[0, \infty)$, whence $b_m + 2^{-(m-k)}b_k = \sum_j \phi_k(\mu_j) \ge \phi_k(\mu_1) \ge \phi_k(q)$. Using $b_2 = N^{-2}\sum_{i,j}(1 - W_{ij})^2 \le q$, the cases $k = 4, 2$ give
-\[
-  q^m - b_m \;\le\; 2^{-(m-4)}(b_4 - q^4) \qquad\text{and}\qquad b_m \;\ge\; q^m + 2^{-(m-2)}(q^2 - q) \;=\; q^m - 2^{-(m-2)}pq.
-\]
+For an integer $N \ge 1$, partition $[0,1]$ into the $N$ intervals $I_{N,i} := [(i-1)/N, i/N)$ for $1 \le i < N$ and $I_{N,N} := [(N-1)/N, 1]$, each of Lebesgue measure $1/N$. Every symmetric matrix $M = (M_{ij})_{i,j=1}^N \in [0,1]^{N \times N}$ (diagonal entries in $[0,1]$ permitted) defines a \emph{uniform $N$-step graphon} $W_M \colon [0,1]^2 \to [0,1]$ by setting $W_M(x,y) := M_{ij}$ for $(x,y) \in I_{N,i} \times I_{N,j}$. Let $\ones := (1,\dots,1)^{\mathsf T} \in \mathbb{R}^N$, so $\ones\ones^{\mathsf T}$ is the $N \times N$ all-ones matrix and $1 - W_M = W_{\ones\ones^{\mathsf T} - M}$.
 
-\item \textbf{Scalar bound for $q \ge \tfrac{1}{2}$ and $m \ge 9$.}
-Since $2q \ge 1$, $2^{m-4}q^m = 32 q^9 (2q)^{m-9} \ge 32 q^9$. Put $q = \tfrac{1}{2} + s$ ($s \ge 0$, $p = \tfrac{1}{2} - s$); then $q^4 - p^4 = 2s(\tfrac{1}{2} + 2s^2) = s + 4s^3$ and $\tfrac{1}{4}pq = \tfrac{1}{16} - \tfrac{1}{4}s^2$, so expanding $32(\tfrac{1}{2} + s)^9 = \sum_{j=0}^9 \binom{9}{j} 2^{j-4} s^j$ gives
+\begin{lemma}[Step-graphon reduction]\label{lem:step}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every graph $H$ and all graphons $U, V \colon [0,1]^2 \to [0,1]$,
 \[
-  2^{m-4}q^m - (q^4 - p^4) - \tfrac{1}{4}pq \;\ge\; \tfrac{1}{8}s + \tfrac{37}{4}s^2 + 38s^3 + \textstyle\sum_{j=4}^9 \binom{9}{j} 2^{j-4} s^j \;\ge\; 0.
+  |t(H, U) - t(H, V)| \;\le\; e(H)\,\|U - V\|_{L^1([0,1]^2)}.
 \]
-
-\item \textbf{Conclusion.}
-Put $\beta = b_4 - q^4 \ge 0$. If $a_m \ge p^m$ and $b_m \ge q^m$, then $a_4 a_m + b_4 b_m \ge p^{m+4} + q^{m+4}$. Otherwise, by Step~1 and $W \leftrightarrow 1 - W$ symmetry, assume $\varepsilon := q^m - b_m > 0$, so $a_m \ge p^m + \varepsilon$. Since $a_4 \ge p^4$,
-\[
-  a_4 a_m + b_4 b_m \;\ge\; p^4(p^m + \varepsilon) + (q^4 + \beta)(q^m - \varepsilon) \;=\; p^{m+4} + q^{m+4} - \varepsilon(q^4 - p^4) + \beta b_m,
-\]
-so it suffices that $\beta b_m \ge \varepsilon(q^4 - p^4)$, which is immediate when $p \ge q$ (as $\beta, b_m \ge 0$). When $q > p$ ($q > \tfrac{1}{2}$), Steps~2--3 give $\varepsilon \le 2^{-(m-4)}\beta$ and $b_m \ge q^m - 2^{-(m-2)}pq \ge 2^{-(m-4)}(q^4 - p^4) > 0$, whence $\varepsilon(q^4 - p^4) \le 2^{-(m-4)}\beta(q^4 - p^4) \le \beta b_m$. \qedhere
+\item For every graph $F$, integer $N \ge 1$, and symmetric matrix $M \in [0,1]^{N \times N}$,
+\begin{equation}\label{eq:step-dens}
+  t(F, W_M) \;=\; N^{-v(F)} \sum_{f \colon V(F) \to \{1,\dots,N\}} \prod_{uv \in E(F)} M_{f(u), f(v)}.
+\end{equation}
+\item A non-empty graph $H$ is strongly common if and only if~\eqref{eq:sc} holds for $W = W_M$ for every integer $N \ge 1$ and every symmetric matrix $M \in [0,1]^{N \times N}$.
 \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) This is the $L^1$ specialization of the Counting Lemma of Lov\'asz and Szegedy~\cite[Lemma~4.1]{LS06}; we include the short proof. If $e(H) = 0$, then $t(H, U) = 1 = t(H, V)$. Otherwise list $E(H) = \{u_1 v_1, \dots, u_k v_k\}$ with $k = e(H)$. For any $(x_v)_{v \in V(H)} \in [0,1]^{V(H)}$, telescoping gives
+\[
+  \prod_{r=1}^k U(x_{u_r}, x_{v_r}) - \prod_{r=1}^k V(x_{u_r}, x_{v_r})
+  \;=\; \sum_{r=1}^k \Bigl(\prod_{s < r} V(x_{u_s}, x_{v_s})\Bigr)\bigl(U(x_{u_r}, x_{v_r}) - V(x_{u_r}, x_{v_r})\bigr)\Bigl(\prod_{s > r} U(x_{u_s}, x_{v_s})\Bigr).
+\]
+Since $0 \le U, V \le 1$, each product over $s < r$ and over $s > r$ lies in $[0,1]$. Taking absolute values, integrating over $[0,1]^{V(H)}$, and applying Fubini's theorem to each summand---using $u_r \ne v_r$ (as $H$ is loopless) and $\int_0^1 dx_v = 1$ for $v \notin \{u_r, v_r\}$---yields
+\[
+  |t(H, U) - t(H, V)| \;\le\; \sum_{r=1}^k \int_{[0,1]^2} |U(x,y) - V(x,y)|\,dx\,dy \;=\; e(H)\,\|U - V\|_{L^1([0,1]^2)}.
+\]
+
+(b) The sets $\prod_{v \in V(F)} I_{N, f(v)}$, indexed by all maps $f \colon V(F) \to \{1,\dots,N\}$, form a partition of $[0,1]^{V(F)}$ into $N^{v(F)}$ measurable rectangles each of Lebesgue measure $N^{-v(F)}$, and on the rectangle indexed by $f$ the integrand $\prod_{uv \in E(F)} W_M(x_u, x_v)$ equals the constant $\prod_{uv \in E(F)} M_{f(u), f(v)}$. Summing over $f$ gives~\eqref{eq:step-dens}.
+
+(c) Since every $W_M$ is a graphon, necessity is immediate. Conversely, suppose~\eqref{eq:sc} holds for all uniform step graphons, and let $W \colon [0,1]^2 \to [0,1]$ be an arbitrary graphon. For each $N \ge 1$ and $f \in L^1([0,1]^2)$, define the step function $P_N f$ on $I_{N,i} \times I_{N,j}$ to be the cell average $N^2 \int_{I_{N,i} \times I_{N,j}} f(x,y)\,dx\,dy$. By the triangle inequality on each cell,
+\[
+  \|P_N f\|_{L^1([0,1]^2)} \;=\; \sum_{i,j=1}^N \frac{1}{N^2}\Bigl|N^2 \int_{I_{N,i} \times I_{N,j}} f\Bigr| \;\le\; \sum_{i,j=1}^N \int_{I_{N,i} \times I_{N,j}} |f| \;=\; \|f\|_{L^1([0,1]^2)}.
+\]
+Define $M^{(N)} \in \mathbb{R}^{N \times N}$ by $M^{(N)}_{ij} := N^2 \int_{I_{N,i} \times I_{N,j}} W(x,y)\,dx\,dy$. Because $W$ is symmetric with $0 \le W \le 1$, $M^{(N)}$ is symmetric with entries in $[0,1]$, $W_{M^{(N)}} = P_N W$, and $1 - W_{M^{(N)}} = W_{\ones\ones^{\mathsf T} - M^{(N)}} = P_N(1 - W)$.
+
+We show that $\lim_{N \to \infty} \|W - P_N W\|_{L^1([0,1]^2)} = 0$. Given $\delta > 0$, by density of continuous functions in $L^1([0,1]^2)$ (Rudin~\cite[Theorem~3.14]{Rud87}, since $[0,1]^2$ is compact), there exists $g \in C([0,1]^2)$ with $\|W - g\|_{L^1([0,1]^2)} < \delta/3$. By uniform continuity of $g$ on $[0,1]^2$, there exists $N_0 \ge 1$ such that for all $N \ge N_0$ and $1 \le i, j \le N$, $|g(x,y) - g(x',y')| < \delta/3$ whenever $(x,y), (x',y') \in I_{N,i} \times I_{N,j}$. Then on $I_{N,i} \times I_{N,j}$,
+\[
+  |g(x,y) - (P_N g)(x,y)| \;\le\; N^2 \int_{I_{N,i} \times I_{N,j}} |g(x,y) - g(x',y')|\,dx'\,dy' \;<\; \frac{\delta}{3},
+\]
+so $\|g - P_N g\|_{L^1([0,1]^2)} < \delta/3$. By linearity and $L^1$-contractivity of $P_N$, for all $N \ge N_0$,
+\[
+  \|W - P_N W\|_{L^1} \;\le\; \|W - g\|_{L^1} + \|g - P_N g\|_{L^1} + \|P_N(g - W)\|_{L^1}
+  \;\le\; 2\|W - g\|_{L^1} + \|g - P_N g\|_{L^1} \;<\; \delta.
+\]
+Also $\|(1 - W) - (1 - P_N W)\|_{L^1} = \|W - P_N W\|_{L^1} \to 0$. By part~(a), as $N \to \infty$ we have $t(F, W_{M^{(N)}}) \to t(F, W)$ and $t(F, 1 - W_{M^{(N)}}) \to t(F, 1 - W)$ for $F \in \{H, K_2\}$. Passing to the limit $N \to \infty$ in the inequality
+\[
+  t(H, W_{M^{(N)}}) + t(H, 1 - W_{M^{(N)}}) \;\ge\; t(K_2, W_{M^{(N)}})^{e(H)} + t(K_2, 1 - W_{M^{(N)}})^{e(H)}
+\]
+yields~\eqref{eq:sc} for $W$.
 \end{proof}
 
-\noindent\emph{Remark.} The threshold $m \ge 9$ comes from the linear term $(\tfrac{m}{8} - 1)s$ at $q = \tfrac{1}{2}$ after discarding $(a_4 - p^4)a_m$; whether $C_4 \sqcup C_5$, $C_4 \sqcup C_7$, or a connected graph of even girth is strongly common remains open.
+\begin{lemma}[Matrix formulation of densities]\label{lem:dens}
+Fix $N \ge 1$ and a symmetric matrix $M = (W_{ij})_{i,j=1}^N \in [0,1]^{N \times N}$. Put
+\[
+  A := \frac{1}{N} M, \qquad u := N^{-1/2}\ones \in \mathbb{R}^N, \qquad J := u u^{\mathsf T} = \frac{1}{N}\ones\ones^{\mathsf T}, \qquad B := J - A = \frac{1}{N}(\ones\ones^{\mathsf T} - M).
+\]
+Then $\|u\|_2 = 1$, $A$ and $B$ are real symmetric $N \times N$ matrices, and:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $p := t(K_2, W_M) = u^{\mathsf T} A u \in [0,1]$ and $q := t(K_2, 1 - W_M) = u^{\mathsf T} B u = 1 - p \in [0,1]$;
+\item for every integer $k \ge 3$, $t(C_k, W_M) = \tr(A^k)$ and $t(C_k, 1 - W_M) = \tr(B^k)$;
+\item for any graphs $F_1, F_2$, $e(F_1 \sqcup F_2) = e(F_1) + e(F_2)$ and $t(F_1 \sqcup F_2, W_M) = t(F_1, W_M)\,t(F_2, W_M)$.
+\end{enumerate}
+In particular, for $H_m = C_4 \sqcup C_m$ ($m \ge 3$), $e(H_m) = m + 4$, $t(H_m, W_M) = \tr(A^4)\tr(A^m)$, and $t(H_m, 1 - W_M) = \tr(B^4)\tr(B^m)$.
+\end{lemma}
 
+\begin{proof}
+We have $u^{\mathsf T} u = \sum_{i=1}^N N^{-1} = 1$, and symmetry of $M$ implies symmetry of $A$ and $B$.
+
+(i) Since $V(K_2) = \{0,1\}$ and $E(K_2) = \bigl\{\{0,1\}\bigr\}$, Lemma~\ref{lem:step}(b) gives
+\[
+  p \;=\; N^{-2} \sum_{i,j=1}^N W_{ij} \;=\; N^{-1} \sum_{i,j=1}^N A_{ij} \;=\; u^{\mathsf T} A u.
+\]
+Because $0 \le W_{ij} \le 1$, we have $0 \le p \le N^{-2} \cdot N^2 = 1$. Since $1 - W_M = W_{\ones\ones^{\mathsf T} - M}$, the same formula applied to $\ones\ones^{\mathsf T} - M$ gives $q = u^{\mathsf T} B u = u^{\mathsf T}(u u^{\mathsf T} - A)u = (u^{\mathsf T} u)^2 - u^{\mathsf T} A u = 1 - p \in [0,1]$.
+
+(ii) First, we verify by induction on $r \ge 1$ that for any $N \times N$ matrix $X$ and $x, y \in \{1,\dots,N\}$,
+\begin{equation}\label{eq:matpow}
+  (X^r)_{xy} \;=\; \sum_{i_1,\dots,i_{r-1}=1}^N X_{x, i_1} X_{i_1, i_2} \cdots X_{i_{r-1}, y},
+\end{equation}
+where for $r = 1$ the empty index tuple gives the single term $X_{xy}$. The case $r = 1$ is tautological; assuming~\eqref{eq:matpow} for $r$, matrix multiplication gives
+\[
+  (X^{r+1})_{xy} \;=\; \sum_{i_r=1}^N (X^r)_{x, i_r} X_{i_r, y} \;=\; \sum_{i_1,\dots,i_r=1}^N X_{x, i_1} X_{i_1, i_2} \cdots X_{i_{r-1}, i_r} X_{i_r, y},
+\]
+completing the induction. Now fix $k \ge 3$. In $C_k$ on $\mathbb{Z}/k\mathbb{Z}$, the $k$ pairs $\{r, r+1\}$ ($r \in \mathbb{Z}/k\mathbb{Z}$) are pairwise distinct: if $\{r, r+1\} = \{s, s+1\}$ with $r \ne s$ in $\mathbb{Z}/k\mathbb{Z}$, then $r = s + 1$ and $s = r + 1$, whence $r + 2 \equiv r \pmod{k}$, impossible for $k \ge 3$. Hence Lemma~\ref{lem:step}(b) and~\eqref{eq:matpow} with $r = k$ and $y = x = i_0$ give
+\begin{align*}
+  t(C_k, W_M) &\;=\; N^{-k} \sum_{i_0,\dots,i_{k-1}=1}^N W_{i_0 i_1} W_{i_1 i_2} \cdots W_{i_{k-1} i_0} \\
+  &\;=\; \sum_{i_0,\dots,i_{k-1}=1}^N A_{i_0 i_1} A_{i_1 i_2} \cdots A_{i_{k-1} i_0}
+  \;=\; \sum_{i_0=1}^N (A^k)_{i_0 i_0} \;=\; \tr(A^k).
+\end{align*}
+Applying this to $\ones\ones^{\mathsf T} - M$ yields $t(C_k, 1 - W_M) = \tr(B^k)$.
+
+(iii) By definition of $F_1 \sqcup F_2$, $V(F_1 \sqcup F_2) = V(F_1) \sqcup V(F_2)$ and $E(F_1 \sqcup F_2) = E(F_1) \sqcup E(F_2)$, so $v(F_1 \sqcup F_2) = v(F_1) + v(F_2)$ and $e(F_1 \sqcup F_2) = e(F_1) + e(F_2)$. Restriction $f \mapsto (f|_{V(F_1)}, f|_{V(F_2)})$ is a bijection from $\{1,\dots,N\}^{V(F_1) \sqcup V(F_2)}$ onto $\{1,\dots,N\}^{V(F_1)} \times \{1,\dots,N\}^{V(F_2)}$, so~\eqref{eq:step-dens} factors as
+\begin{align*}
+  t(F_1 \sqcup F_2, W_M)
+  &\;=\; N^{-v(F_1)-v(F_2)} \sum_{f_1, f_2} \Bigl(\prod_{uv \in E(F_1)} M_{f_1(u), f_1(v)}\Bigr)\Bigl(\prod_{uv \in E(F_2)} M_{f_2(u), f_2(v)}\Bigr)
+  \;=\; t(F_1, W_M)\,t(F_2, W_M).
+\end{align*}
+Combining~(ii) and~(iii) gives the formulas for $H_m = C_4 \sqcup C_m$.
+\end{proof}
+
+\section{Spectral and trace inequalities}
+
+\begin{lemma}[Fourth-power trace bound]\label{lem:c4}
+For every real symmetric matrix $X \in \mathbb{R}^{N \times N}$ and unit vector $u \in \mathbb{R}^N$, we have $\tr(X^4) \ge (u^{\mathsf T} X u)^4$.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is symmetric, $X^2$ is symmetric, so $\tr(X^4) = \tr\bigl((X^2)^{\mathsf T} X^2\bigr) = \sum_{i,j=1}^N (X^2)_{ij}^2$. Using $\sum_{j=1}^N u_j^2 = 1$ and the Cauchy--Schwarz inequality in each row~$i$,
+\[
+  \tr(X^4) \;=\; \sum_{i=1}^N \Bigl(\sum_{j=1}^N (X^2)_{ij}^2\Bigr)\Bigl(\sum_{j=1}^N u_j^2\Bigr)
+  \;\ge\; \sum_{i=1}^N \Bigl(\sum_{j=1}^N (X^2)_{ij} u_j\Bigr)^2 \;=\; \|X^2 u\|_2^2.
+\]
+By Cauchy--Schwarz again, $\|X^2 u\|_2 = \|X^2 u\|_2 \|u\|_2 \ge |u^{\mathsf T} X^2 u| = \|X u\|_2^2$ (since $X^{\mathsf T} = X$ gives $u^{\mathsf T} X^2 u = \|X u\|_2^2$), and $\|X u\|_2 = \|X u\|_2 \|u\|_2 \ge |u^{\mathsf T} X u|$. Since $\|X u\|_2^2 \ge 0$ and $|u^{\mathsf T} X u| \ge 0$, squaring gives
+\[
+  \tr(X^4) \;\ge\; \|X^2 u\|_2^2 \;\ge\; \|X u\|_2^4 \;\ge\; |u^{\mathsf T} X u|^4 \;=\; (u^{\mathsf T} X u)^4. \qedhere
+\]
+\end{proof}
+
+The next lemma is the odd-cycle inequality of Kim and Lee~\cite[Theorem~1.1]{KL24} (quoted as~\cite[Theorem~2.8]{BMN24}); we give a short, self-contained trace-derivative proof so no external input beyond the spectral theorem for real symmetric matrices is needed.
+
+\begin{lemma}[Odd-cycle trace inequality]\label{lem:odd}
+Let $m \ge 3$ be an odd integer, let $A \in \mathbb{R}^{N \times N}$ be real symmetric, let $u \in \mathbb{R}^N$ satisfy $\|u\|_2 = 1$, and put $J := u u^{\mathsf T}$, $B := J - A$, $p := u^{\mathsf T} A u$, and $q := 1 - p$. Then
+\[
+  \tr(A^m) + \tr(B^m) \;\ge\; p^m + q^m.
+\]
+\end{lemma}
+
+\begin{proof}
+For $t \in \mathbb{R}$, set $M_t := t J - A$, which is real symmetric, and define the polynomial $g(t) := \tr(M_t^m)$. First, we prove by induction on $k \ge 1$ that the entrywise derivative of $F_k(t) := M_t^k$ is
+\begin{equation}\label{eq:deriv-pow}
+  F_k'(t) \;=\; \sum_{r=0}^{k-1} M_t^r J M_t^{k-1-r}.
+\end{equation}
+For $k = 1$, $F_1(t) = t J - A$ has entrywise derivative $J = M_t^0 J M_t^0$. Assuming~\eqref{eq:deriv-pow} for $k$, write $(F_{k+1}(t))_{ij} = \sum_{\ell=1}^N (F_k(t))_{i\ell}(M_t)_{\ell j}$; differentiating each summand by the scalar product rule gives
+\[
+  F_{k+1}'(t) \;=\; F_k'(t) M_t + F_k(t) J \;=\; \Bigl(\sum_{r=0}^{k-1} M_t^r J M_t^{k-1-r}\Bigr) M_t + M_t^k J \;=\; \sum_{r=0}^k M_t^r J M_t^{k-r},
+\]
+completing the induction. Taking the trace in~\eqref{eq:deriv-pow} for $k = m$ and using $\tr(XY) = \tr(YX)$, for every $0 \le r \le m - 1$ we have
+\[
+  \tr\bigl(M_t^r J M_t^{m-1-r}\bigr) \;=\; \tr\bigl(J M_t^{m-1-r} M_t^r\bigr) \;=\; \tr\bigl(J M_t^{m-1}\bigr)
+  \;=\; \sum_{i,j=1}^N u_i u_j (M_t^{m-1})_{ji} \;=\; u^{\mathsf T} M_t^{m-1} u,
+\]
+since $M_t^{m-1}$ is symmetric. Summing over $0 \le r \le m - 1$ yields $g'(t) = m\, u^{\mathsf T} M_t^{m-1} u$.
+
+Write $m - 1 = 2d$ with $d \ge 1$. We claim that $u^{\mathsf T} M_t^{2d} u \ge (u^{\mathsf T} M_t u)^{2d}$. By the spectral theorem for real symmetric matrices (Horn and Johnson~\cite[Theorem~4.1.5]{HJ13}), there exist an orthonormal basis $v_1,\dots,v_N \in \mathbb{R}^N$ and real scalars $\theta_1,\dots,\theta_N \in \mathbb{R}$ such that $M_t = \sum_{j=1}^N \theta_j v_j v_j^{\mathsf T}$, whence $M_t^{2d} = \sum_{j=1}^N \theta_j^{2d} v_j v_j^{\mathsf T}$ (since $v_i^{\mathsf T} v_j = \delta_{ij}$). Put $w_j := (u^{\mathsf T} v_j)^2 \ge 0$; then $\sum_{j=1}^N w_j = \|u\|_2^2 = 1$, $c := u^{\mathsf T} M_t u = \sum_{j=1}^N w_j \theta_j$, and $u^{\mathsf T} M_t^{2d} u = \sum_{j=1}^N w_j \theta_j^{2d}$. For all $x, c \in \mathbb{R}$, we verify
+\begin{equation}\label{eq:jensen-tan}
+  x^{2d} \;\ge\; c^{2d} + 2d c^{2d-1}(x - c).
+\end{equation}
+If $c = 0$, then~\eqref{eq:jensen-tan} is $x^{2d} \ge 0$. If $c \ne 0$, put $y := x/c$ and divide by $c^{2d} > 0$, reducing~\eqref{eq:jensen-tan} to $y^{2d} - 1 \ge 2d(y - 1)$. For $y \ge 1$, $y^{2d} - 1 = (y - 1)\sum_{r=0}^{2d-1} y^r \ge 2d(y - 1)$ as each $y^r \ge 1$ and $y - 1 \ge 0$; for $0 \le y < 1$, each $y^r \le 1$ and $y - 1 < 0$, so multiplying $\sum_{r=0}^{2d-1} y^r \le 2d$ by $y - 1$ again gives $(y - 1)\sum_{r=0}^{2d-1} y^r \ge 2d(y - 1)$; for $y < 0$, setting $z := -y > 0$ gives $y^{2d} - 1 - 2d(y - 1) = \bigl(z^{2d} - 1 - 2d(z - 1)\bigr) + 4dz > 0$. Evaluating~\eqref{eq:jensen-tan} at $x = \theta_j$, multiplying by $w_j \ge 0$, and summing over $j = 1,\dots,N$ yields
+\[
+  u^{\mathsf T} M_t^{2d} u \;=\; \sum_{j=1}^N w_j \theta_j^{2d} \;\ge\; c^{2d} + 2d c^{2d-1}\Bigl(\sum_{j=1}^N w_j \theta_j - c\Bigr) \;=\; c^{2d} \;=\; (u^{\mathsf T} M_t u)^{2d}.
+\]
+(For $m = 9$, i.e.\ $2d = 8$, the inequality $u^{\mathsf T} M_t^8 u \ge (u^{\mathsf T} M_t u)^8$ also follows without the spectral theorem by applying $u^{\mathsf T} X^2 u = \|X u\|_2^2 \|u\|_2^2 \ge (u^{\mathsf T} X u)^2$ to $X = M_t^4, M_t^2, M_t$ in turn.)
+
+Since $u^{\mathsf T} M_t u = t(u^{\mathsf T} u)^2 - u^{\mathsf T} A u = t - p$, the polynomial $h(t) := g(t) - (t - p)^m$ satisfies $h'(t) = m\bigl(u^{\mathsf T} M_t^{2d} u - (t - p)^{2d}\bigr) \ge 0$ for all $t \in [0,1]$, so $h(1) \ge h(0)$ by the fundamental theorem of calculus. Because $m$ is odd, $M_0^m = (-A)^m = -A^m$ and $(-p)^m = -p^m$, while $M_1 = B$ and $1 - p = q$. Thus $\tr(B^m) - q^m = h(1) \ge h(0) = -\tr(A^m) + p^m$, which rearranges to $\tr(A^m) + \tr(B^m) \ge p^m + q^m$.
+\end{proof}
+
+\begin{lemma}[Least-eigenvalue bound]\label{lem:eig}
+Let $N \ge 1$ and $U \in [0,1]^{N \times N}$. Then $f^{\mathsf T} U f \ge -\frac{N}{2}\|f\|_2^2$ for every $f \in \mathbb{R}^N$. Consequently, if $M \in [0,1]^{N \times N}$ is symmetric, every eigenvalue of $X := \frac{1}{N} M$ is at least $-\frac{1}{2}$.
+\end{lemma}
+
+\begin{proof}
+For all $i, j \in \{1,\dots,N\}$, we have
+\begin{equation}\label{eq:ptwise}
+  U_{ij} f_i f_j \;\ge\; \frac{f_i f_j - |f_i||f_j|}{2}.
+\end{equation}
+Indeed, if $f_i f_j \ge 0$, then $|f_i||f_j| = f_i f_j$ and the right-hand side of~\eqref{eq:ptwise} is $0 \le U_{ij} f_i f_j$ (as $U_{ij} \ge 0$); if $f_i f_j < 0$, then $|f_i||f_j| = -f_i f_j$ and the right-hand side is $f_i f_j \le U_{ij} f_i f_j$ (multiplying $U_{ij} \le 1$ by $f_i f_j < 0$). Summing~\eqref{eq:ptwise} over $1 \le i, j \le N$ and applying Cauchy--Schwarz to $(|f_1|,\dots,|f_N|)$ and $\ones$ gives
+\[
+  f^{\mathsf T} U f \;=\; \sum_{i,j=1}^N U_{ij} f_i f_j
+  \;\ge\; \frac{1}{2}\Bigl(\sum_{i=1}^N f_i\Bigr)^2 - \frac{1}{2}\Bigl(\sum_{i=1}^N |f_i|\Bigr)^2
+  \;\ge\; -\frac{1}{2}\Bigl(\sum_{i=1}^N |f_i|\Bigr)^2
+  \;\ge\; -\frac{N}{2}\sum_{i=1}^N |f_i|^2 \;=\; -\frac{N}{2}\|f\|_2^2.
+\]
+If $M \in [0,1]^{N \times N}$ is symmetric and $X v = \mu v$ with $\|v\|_2 = 1$, then $\mu = v^{\mathsf T} X v = \frac{1}{N} v^{\mathsf T} M v \ge -\frac{1}{2}$.
+\end{proof}
+
+\begin{lemma}[Odd-cycle deficit bounds]\label{lem:deficit}
+Let $m \ge 5$ be an odd integer, let $N \ge 1$, let $M \in [0,1]^{N \times N}$ be symmetric, and set $X := \frac{1}{N} M$, $u := N^{-1/2}\ones$, and $\rho := u^{\mathsf T} X u$. Then $\rho \in [0,1]$, $\tr(X^m) \ge 0$, and
+\begin{align}
+  \rho^m - \tr(X^m) &\;\le\; 2^{-(m-4)}\bigl(\tr(X^4) - \rho^4\bigr), \label{eq:D1}\\
+  \tr(X^m) &\;\ge\; \rho^m - 2^{-(m-2)}\rho(1 - \rho). \label{eq:D2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{lem:dens}(i), $\rho = N^{-2} \sum_{i,j=1}^N M_{ij} \in [0,1]$. Since $X_{ij} = \frac{1}{N} M_{ij} \ge 0$ for all $i, j$, induction on $k \ge 1$ shows $(X^k)_{ij} \ge 0$ for all $i, j$: this holds for $k = 1$, and $(X^{k+1})_{ij} = \sum_{\ell=1}^N (X^k)_{i\ell} X_{\ell j} \ge 0$ whenever $(X^k)_{i\ell} \ge 0$. Hence $\tr(X^m) = \sum_{i=1}^N (X^m)_{ii} \ge 0$. Moreover, since $X$ is symmetric and $0 \le M_{ij} \le 1$ implies $M_{ij}^2 \le M_{ij}$,
+\begin{equation}\label{eq:tr-sq}
+  \tr(X^2) \;=\; \sum_{i,j=1}^N X_{ij} X_{ji} \;=\; \frac{1}{N^2} \sum_{i,j=1}^N M_{ij}^2 \;\le\; \frac{1}{N^2} \sum_{i,j=1}^N M_{ij} \;=\; \rho.
+\end{equation}
+
+By the spectral theorem~\cite[Theorem~4.1.5]{HJ13}, write $X = \sum_{j=1}^N \mu_j v_j v_j^{\mathsf T}$ for an orthonormal basis $v_1,\dots,v_N \in \mathbb{R}^N$ and real eigenvalues $\mu_1,\dots,\mu_N \in \mathbb{R}$. Then $\tr(X^k) = \sum_{j=1}^N \mu_j^k$ for every integer $k \ge 1$, and $\mu_j \ge -\frac{1}{2}$ for all $j$ by Lemma~\ref{lem:eig}. With $w_j := (u^{\mathsf T} v_j)^2 \ge 0$, we have $\sum_{j=1}^N w_j = \|u\|_2^2 = 1$ and $\rho = u^{\mathsf T} X u = \sum_{j=1}^N w_j \mu_j$. There exists $j^\ast \in \{1,\dots,N\}$ with $\mu_{j^\ast} \ge \rho$: if instead $\mu_j < \rho$ for every $j$, then $w_j(\rho - \mu_j) \ge 0$ and $\sum_{j=1}^N w_j(\rho - \mu_j) = \rho - \rho = 0$, forcing $w_j(\rho - \mu_j) = 0$ and hence $w_j = 0$ for every $j$, contradicting $\sum_{j=1}^N w_j = 1$. In particular, $\mu_{j^\ast} \ge \rho \ge 0$.
+
+For $r \in \{2, 4\}$, define $\phi_r(x) := x^m + 2^{-(m-r)} x^r = x^r\bigl(x^{m-r} + 2^{-(m-r)}\bigr)$. Because $m \ge 5$ is odd and $r$ is even, $d := m - r \ge 1$ is odd. The map $t \mapsto t^d$ is non-decreasing on $\mathbb{R}$: for $0 \le t_1 \le t_2$ we have $t_1^d \le t_2^d$; for $t_1 < 0 \le t_2$ we have $t_1^d < 0 \le t_2^d$; and for $t_1 \le t_2 < 0$ we have $0 < -t_2 \le -t_1$, so $(-t_2)^d \le (-t_1)^d$, i.e.\ $-t_2^d \le -t_1^d$ and $t_1^d \le t_2^d$. Hence for every $x \ge -\frac{1}{2}$, $x^d \ge (-\frac{1}{2})^d = -2^{-d}$, and since $x^r \ge 0$ ($r$ even), $\phi_r(x) = x^r(x^d + 2^{-d}) \ge 0$. Furthermore, on $[0, \infty)$ both $x^m$ and $2^{-(m-r)} x^r$ are non-decreasing, so $\phi_r$ is non-decreasing on $[0, \infty)$. Since $\mu_j \ge -\frac{1}{2}$ for all $j$ and $\mu_{j^\ast} \ge \rho \ge 0$,
+\[
+  \tr(X^m) + 2^{-(m-r)} \tr(X^r) \;=\; \sum_{j=1}^N \phi_r(\mu_j) \;\ge\; \phi_r(\mu_{j^\ast}) \;\ge\; \phi_r(\rho) \;=\; \rho^m + 2^{-(m-r)} \rho^r.
+\]
+For $r = 4$, rearranging gives~\eqref{eq:D1}. For $r = 2$, combining with~\eqref{eq:tr-sq} gives
+\[
+  \tr(X^m) \;\ge\; \rho^m + 2^{-(m-2)}\bigl(\rho^2 - \tr(X^2)\bigr) \;\ge\; \rho^m + 2^{-(m-2)}(\rho^2 - \rho) \;=\; \rho^m - 2^{-(m-2)}\rho(1 - \rho),
+\]
+which is~\eqref{eq:D2}.
+\end{proof}
+
+\begin{lemma}[Scalar polynomial inequality]\label{lem:poly}
+For every $q \in [\frac{1}{2}, 1]$, $p := 1 - q$, and integer $m \ge 9$,
+\[
+  2^{m-4} q^m \;\ge\; q^4 - p^4 + \frac{1}{4} p q.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $q \ge \frac{1}{2}$ and $m \ge 9$, we have $2q \ge 1$ and $(2q)^{m-9} \ge 1$, so $2^{m-4} q^m = 32 q^9 (2q)^{m-9} \ge 32 q^9$. Write $q = \frac{1}{2} + s$ with $s := q - \frac{1}{2} \ge 0$, so $p = \frac{1}{2} - s$. Then $q - p = 2s$, $q + p = 1$, and $q^2 + p^2 = (\frac{1}{2} + s)^2 + (\frac{1}{2} - s)^2 = \frac{1}{2} + 2s^2$, whence
+\[
+  q^4 - p^4 \;=\; (q - p)(q + p)(q^2 + p^2) \;=\; 2s\Bigl(\frac{1}{2} + 2s^2\Bigr) \;=\; s + 4s^3,
+  \qquad
+  \frac{1}{4} p q \;=\; \frac{1}{4}\Bigl(\frac{1}{2} - s\Bigr)\Bigl(\frac{1}{2} + s\Bigr) \;=\; \frac{1}{16} - \frac{1}{4}s^2,
+\]
+and therefore $q^4 - p^4 + \frac{1}{4} p q = \frac{1}{16} + s - \frac{1}{4}s^2 + 4s^3$. By the binomial theorem,
+\begin{align*}
+  32\Bigl(\frac{1}{2} + s\Bigr)^9
+  &\;=\; \sum_{j=0}^9 \binom{9}{j} 2^{j-4} s^j \\
+  &\;=\; \frac{1}{16} + \frac{9}{8}s + 9s^2 + 42s^3 + 126s^4 + 252s^5 + 336s^6 + 288s^7 + 144s^8 + 32s^9.
+\end{align*}
+Subtracting $q^4 - p^4 + \frac{1}{4} p q$ gives
+\[
+  32 q^9 - \Bigl(q^4 - p^4 + \frac{1}{4} p q\Bigr)
+  \;=\; \frac{1}{8}s + \frac{37}{4}s^2 + 38s^3 + 126s^4 + 252s^5 + 336s^6 + 288s^7 + 144s^8 + 32s^9 \;\ge\; 0,
+\]
+since $s \ge 0$ and every coefficient is positive. Thus $2^{m-4} q^m \ge 32 q^9 \ge q^4 - p^4 + \frac{1}{4} p q$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proposition}[Matrix inequality for $H_m$]\label{prop:matrix}
+Let $m \ge 9$ be an odd integer, let $N \ge 1$, and let $M \in [0,1]^{N \times N}$ be symmetric. In the notation of Lemma~\ref{lem:dens}, put $a_k := \tr(A^k)$ and $b_k := \tr(B^k)$. Then
+\begin{equation}\label{eq:matrix-main}
+  a_4 a_m + b_4 b_m \;\ge\; p^{m+4} + q^{m+4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:dens}(i), $p, q \in [0,1]$ and $p + q = 1$. By Lemma~\ref{lem:c4} applied to $X = A$ and $X = B$, we have $a_4 \ge p^4$ and $b_4 \ge q^4$. By Lemma~\ref{lem:odd}, $a_m + b_m \ge p^m + q^m$. Applying Lemma~\ref{lem:deficit} first to $M$ (so $X = A$ and $\rho = p$) and second to $\ones\ones^{\mathsf T} - M \in [0,1]^{N \times N}$ (so $X = B$, $\rho = q$, and $1 - \rho = p$) gives $a_m \ge 0$, $b_m \ge 0$,
+\begin{align}
+  p^m - a_m &\;\le\; 2^{-(m-4)}(a_4 - p^4), & a_m &\;\ge\; p^m - 2^{-(m-2)} p q, \label{eq:a-def}\\
+  q^m - b_m &\;\le\; 2^{-(m-4)}(b_4 - q^4), & b_m &\;\ge\; q^m - 2^{-(m-2)} p q. \label{eq:b-def}
+\end{align}
+
+We first establish an asymmetric scalar claim: \emph{if real numbers $(\tilde p, \tilde q, \tilde a_4, \tilde a_m, \tilde b_4, \tilde b_m)$ satisfy $\tilde p, \tilde q \ge 0$, $\tilde p + \tilde q = 1$, $\tilde a_4 \ge \tilde p^4$, $\tilde b_4 \ge \tilde q^4$, $\tilde b_m \ge 0$, $\tilde a_m + \tilde b_m \ge \tilde p^m + \tilde q^m$, $\tilde q^m - \tilde b_m \le 2^{-(m-4)}(\tilde b_4 - \tilde q^4)$, $\tilde b_m \ge \tilde q^m - 2^{-(m-2)}\tilde p \tilde q$, and $\tilde b_m < \tilde q^m$, then $\tilde a_4 \tilde a_m + \tilde b_4 \tilde b_m \ge \tilde p^{m+4} + \tilde q^{m+4}$.}
+
+To prove the claim, put $\varepsilon := \tilde q^m - \tilde b_m > 0$ and $\beta := \tilde b_4 - \tilde q^4 \ge 0$. From $\tilde a_m + \tilde b_m \ge \tilde p^m + \tilde q^m$ we get $\tilde a_m \ge \tilde p^m + \varepsilon > 0$. Since $\tilde a_4 \ge \tilde p^4 \ge 0$, we have $\tilde a_4 \tilde a_m \ge \tilde p^4(\tilde p^m + \varepsilon)$, and substituting $\tilde b_4 = \tilde q^4 + \beta$ and $\tilde b_m = \tilde q^m - \varepsilon$ gives
+\begin{equation}\label{eq:decomp}
+  \tilde a_4 \tilde a_m + \tilde b_4 \tilde b_m
+  \;\ge\; \tilde p^4(\tilde p^m + \varepsilon) + (\tilde q^4 + \beta)(\tilde q^m - \varepsilon)
+  \;=\; \tilde p^{m+4} + \tilde q^{m+4} + \varepsilon(\tilde p^4 - \tilde q^4) + \beta \tilde b_m.
+\end{equation}
+If $\tilde q \le \tilde p$, then $0 \le \tilde q \le \tilde p$ implies $\tilde q^4 \le \tilde p^4$, so $\varepsilon(\tilde p^4 - \tilde q^4) \ge 0$ and $\beta \tilde b_m \ge 0$, giving the claim by~\eqref{eq:decomp}. If instead $\tilde q > \tilde p$, then $\tilde q > \frac{1}{2}$ (as $\tilde p + \tilde q = 1$) and $\tilde q \le 1$ (as $\tilde p \ge 0$). By Lemma~\ref{lem:poly}, $2^{m-4}\tilde q^m - \frac{1}{4}\tilde p \tilde q \ge \tilde q^4 - \tilde p^4$, so
+\[
+  \tilde b_m \;\ge\; \tilde q^m - 2^{-(m-2)}\tilde p \tilde q \;=\; 2^{-(m-4)}\Bigl(2^{m-4}\tilde q^m - \frac{1}{4}\tilde p \tilde q\Bigr) \;\ge\; 2^{-(m-4)}(\tilde q^4 - \tilde p^4).
+\]
+Since $\tilde q^4 - \tilde p^4 > 0$ and $\beta \ge 0$, multiplying $\varepsilon \le 2^{-(m-4)}\beta$ by $\tilde q^4 - \tilde p^4$ and $2^{-(m-4)}(\tilde q^4 - \tilde p^4) \le \tilde b_m$ by $\beta$ yields
+\[
+  \varepsilon(\tilde q^4 - \tilde p^4) \;\le\; 2^{-(m-4)}\beta(\tilde q^4 - \tilde p^4) \;\le\; \beta \tilde b_m,
+\]
+so $\varepsilon(\tilde p^4 - \tilde q^4) + \beta \tilde b_m \ge 0$, and~\eqref{eq:decomp} again proves the claim.
+
+Now we conclude~\eqref{eq:matrix-main} in all cases:
+\begin{itemize}[leftmargin=1.5em]
+\item If $b_m < q^m$, apply the claim directly to $(p, q, a_4, a_m, b_4, b_m)$ using~\eqref{eq:b-def}.
+\item If $a_m < p^m$, apply the claim to $(q, p, b_4, b_m, a_4, a_m)$ using~\eqref{eq:a-def} and $q p = p q$.
+\item Otherwise $a_m \ge p^m \ge 0$ and $b_m \ge q^m \ge 0$; since $a_4 \ge p^4 \ge 0$ and $b_4 \ge q^4 \ge 0$, we obtain $a_4 a_m + b_4 b_m \ge p^4 p^m + q^4 q^m = p^{m+4} + q^{m+4}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix an odd integer $m \ge 9$, and realize $H_m = C_4 \sqcup C_m$ on the vertex set $V(H_m) = U \sqcup Z$, where $U = \{u_0, u_1, u_2, u_3\}$ ($u_i$ indexed mod~$4$) has edges $\{u_i, u_{i+1}\}$ and $Z = \{z_0, \dots, z_{m-1}\}$ ($z_j$ indexed mod~$m$) has edges $\{z_j, z_{j+1}\}$.
+
+\emph{1.\ Non-empty and no isolated vertices.} By Lemma~\ref{lem:dens}, $e(H_m) = m + 4 \ge 13 > 0$. Every $u_i \in U$ is adjacent to $u_{i+1} \ne u_i$ and every $z_j \in Z$ is adjacent to $z_{j+1} \ne z_j$, so $H_m$ has no isolated vertices.
+
+\emph{2.\ Non-bipartite.} Suppose for contradiction that $c \colon V(H_m) \to \{0,1\}$ is a proper $2$-colouring of $H_m$. For each $0 \le r < m$, $\{z_r, z_{r+1}\} \in E(H_m)$ forces $c(z_{r+1}) = 1 - c(z_r)$. Induction on $r \in \{0,1,\dots,m\}$ shows $c(z_{r \bmod m}) \equiv c(z_0) + r \pmod{2}$: this is immediate at $r = 0$, and if it holds for $r < m$, then $c(z_{(r+1) \bmod m}) = 1 - c(z_r) \equiv c(z_0) + r + 1 \pmod{2}$. At $r = m$, since $m$ is odd and $z_{m \bmod m} = z_0$, we get $c(z_0) \equiv c(z_0) + 1 \pmod{2}$, a contradiction. Thus $H_m$ is not bipartite.
+
+\emph{3.\ Not isomorphic to an odd cycle.} Suppose $\varphi \colon V(H_m) \to \mathbb{Z}/\ell\mathbb{Z}$ were an isomorphism onto $C_\ell$ ($\ell \ge 3$ odd). Choose $0 \le s < \ell$ with $\varphi(z_0) \equiv \varphi(u_0) + s \pmod{\ell}$. In $C_\ell$, the sequence $(\varphi(u_0), \varphi(u_0)+1, \dots, \varphi(u_0)+s)$ is a walk from $\varphi(u_0)$ to $\varphi(z_0)$, so applying $\varphi^{-1}$ yields a walk $(w_0, w_1, \dots, w_s)$ in $H_m$ with $w_0 = u_0$ and $w_s = z_0$. However, every edge of $H_m$ has both endpoints in $U$ or both in $Z$, so induction on $t \in \{0,\dots,s\}$ shows $w_t \in U$ for all $t$ ($w_0 = u_0 \in U$, and $w_t \in U$ with $\{w_t, w_{t+1}\} \in E(H_m)$ implies $w_{t+1} \in U$), contradicting $w_s = z_0 \in Z$. Hence $H_m$ is not isomorphic to any odd cycle.
+
+\emph{4.\ Strongly common.} For every integer $N \ge 1$ and every symmetric matrix $M \in [0,1]^{N \times N}$, Lemma~\ref{lem:dens} and Proposition~\ref{prop:matrix} give
+\begin{align*}
+  t(H_m, W_M) + t(H_m, 1 - W_M) &\;=\; \tr(A^4)\tr(A^m) + \tr(B^4)\tr(B^m) \\
+  &\;\ge\; p^{m+4} + q^{m+4} \;=\; t(K_2, W_M)^{e(H_m)} + t(K_2, 1 - W_M)^{e(H_m)}.
+\end{align*}
+By Lemma~\ref{lem:step}(c), $H_m$ is strongly common. Taking $m = 9$ gives $H_9 = C_4 \sqcup C_9$, answering~\cite[Question~8.2]{BMN24} in the affirmative.
+\end{proof}
+
+\nocite{LeanRepo}
 \section*{Verification and Acknowledgments}
-AI tools alongside formal and computational checks were used in working out and verifying the results in this note.
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note. A Lean~4 formalization of the affirmative resolution of Question~8.2 via $H_9 = C_4 \sqcup C_9$ over uniform step graphons (verified without \texttt{sorry} or non-standard axioms), together with an exact-arithmetic verification script, is available at~\cite{LeanRepo}.
 
 \begin{thebibliography}{9}
 
 \bibitem{BMN24}
-N.~Behague, N.~Morrison, and J.~A. Noel, \emph{Off-diagonal commonality of graphs via entropy}, SIAM J.\ Discrete Math.\ \textbf{38}(3) (2024), 2335--2360, \href{https://doi.org/10.1137/23M1625342}{doi:10.1137/23M1625342}, arXiv:2307.03788.
+N.~Behague, N.~Morrison, and J.~A.~Noel,
+\emph{Off-diagonal commonality of graphs via entropy},
+SIAM J.\ Discrete Math.\ \textbf{38}(3) (2024), 2335--2360 (\href{https://doi.org/10.1137/23M1625342}{\texttt{doi:10.1137/23M1625342}}; \texttt{arXiv:2307.03788}).
+
+\bibitem{PP31}
+N.~Behague and J.~A.~Noel (project participants),
+\emph{Every $K_4$-free graph has a blowup that is common},
+Proofs and People, Project~P000031 (2026), \url{https://proofsandpeople.org/#P000031}.
+
+\bibitem{HJ13}
+R.~A.~Horn and C.~R.~Johnson,
+\emph{Matrix Analysis}, 2nd ed.,
+Cambridge University Press, Cambridge, 2013.
 
 \bibitem{KL24}
-J.~S. Kim and J.~Lee, \emph{Extended commonality of paths and cycles via Schur convexity}, J.\ Combin.\ Theory Ser.\ B \textbf{166} (2024), 109--122, \href{https://doi.org/10.1016/j.jctb.2023.12.001}{doi:10.1016/j.jctb.2023.12.001}, arXiv:2210.00977.
+J.~S.~Kim and J.~Lee,
+\emph{Extended commonality of paths and cycles via Schur convexity},
+J.\ Combin.\ Theory Ser.\ B \textbf{166} (2024), 109--122 (\href{https://doi.org/10.1016/j.jctb.2023.12.001}{\texttt{doi:10.1016/j.jctb.2023.12.001}}; \texttt{arXiv:2210.00977}).
 
 \bibitem{LeanRepo}
-Companion Lean~4 formalization, \url{https://github.com/linhle123/behague-morrison-noel-strongly-common}.
+L.~V.~H.~Le,
+\emph{Lean 4 formalization of non-bipartite strongly common graphs beyond odd cycles},\\
+\url{https://github.com/linh-math-proofs/behague-morrison-noel-strongly-common}.
+
+\bibitem{LS06}
+L.~Lov\'asz and B.~Szegedy,
+\emph{Limits of dense graph sequences},
+J.\ Combin.\ Theory Ser.\ B \textbf{96}(6) (2006), 933--957 (\href{https://doi.org/10.1016/j.jctb.2006.05.002}{doi:\nolinkurl{10.1016/j.jctb.2006.05.002}}).
+
+\bibitem{Rud87}
+W.~Rudin,
+\emph{Real and Complex Analysis}, 3rd ed.,
+McGraw-Hill, New York, 1987.
 
 \end{thebibliography}
 

@@ -2,7 +2,7 @@
 
 **Author:** Linh V. H. Le · [Read the paper (PDF)](NOTE.pdf) ([`NOTE.tex`](NOTE.tex))
 
-We answer Question 8.2 of Behague, Morrison, and Noel (*SIAM J. Discrete Math.* 38(3), 2024, 2335–2360; `arXiv:2307.03788`) affirmatively by proving that the disjoint union $C_4 \sqcup C_m$ is *strongly common* for every odd integer $m \ge 9$ — that is, $t(C_4 \sqcup C_m, W) + t(C_4 \sqcup C_m, 1 - W) \ge p^{m+4} + (1 - p)^{m+4}$ for every graphon $W$ of density $p = t(K_2, W)$, providing the first non-bipartite strongly common graphs without isolated vertices beyond single odd cycles (along with a 3-line trace-derivative Jensen proof of the Kim–Lee odd-cycle inequality).
+We answer Question 8.2 of Behague, Morrison, and Noel (*SIAM J. Discrete Math.* 38(3), 2024, 2335–2360; `arXiv:2307.03788`) affirmatively by proving that the disjoint union $C_4 \sqcup C_m$ is *strongly common* for every odd integer $m \ge 9$ — that is, $t(C_4 \sqcup C_m, W) + t(C_4 \sqcup C_m, 1 - W) \ge p^{m+4} + (1 - p)^{m+4}$ for every graphon $W$ of density $p = t(K_2, W)$, giving non-bipartite strongly common graphs without isolated vertices other than single odd cycles (along with a 3-line trace-derivative Jensen proof of the Kim–Lee odd-cycle inequality).
 
 ## Build and Verification
 

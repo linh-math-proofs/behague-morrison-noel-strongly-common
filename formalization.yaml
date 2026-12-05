@@ -5,7 +5,7 @@ project:
   name: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles (Behague, Morrison, and Noel Question 8.2)"
   description: >-
     Complete, sorry-free Lean 4 / Mathlib formalization resolving Question 8.2 of Behague, Morrison,
-    and Noel ("Strongly Common Graphs", SIAM J. Discrete Math. 38(3), 2024, 2335–2360; arXiv:2307.03788)
+    and Noel ("Off-Diagonal Commonality of Graphs via Entropy", SIAM J. Discrete Math. 38(3), 2024, 2335–2360; arXiv:2307.03788)
     affirmatively: the disjoint union C_4 ⊔ C_9 (and more generally C_4 ⊔ C_m for odd m >= 9) is a
     non-bipartite graph with no isolated vertices, not isomorphic to an odd cycle, that is strongly
     common over uniform step graphons.
@@ -23,13 +23,13 @@ sources:
   - title: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles: An Answer to a Question of Behague, Morrison, and Noel"
     authors:
       - "Linh V. H. Le"
-    id: "url:https://github.com/linhle123/behague-morrison-noel-strongly-common"
+    id: "url:https://github.com/linh-math-proofs/behague-morrison-noel-strongly-common"
     type: "original-proof"
-    location: "https://github.com/linhle123/behague-morrison-noel-strongly-common/blob/main/NOTE.pdf"
+    location: "https://github.com/linh-math-proofs/behague-morrison-noel-strongly-common/blob/main/NOTE.pdf"
     relationship: "other"
     note: "Accompanying 1-2 page mathematical note NOTE.pdf at the repository root."
     license: "Apache-2.0"
-  - title: "Strongly Common Graphs"
+  - title: "Off-Diagonal Commonality of Graphs via Entropy"
     authors:
       - "Natalie Behague"
       - "Natasha Morrison"
