@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles (Behague, Morrison, and Noel Question 8.2)"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -18,6 +19,14 @@ keywords:
 references:
   - type: article
     title: "Off-Diagonal Commonality of Graphs via Entropy"
+    authors:
+      - given-names: "Natalie"
+        family-names: "Behague"
+      - given-names: "Natasha"
+        family-names: "Morrison"
+      - given-names: "Jonathan A."
+        family-names: "Noel"
+    year: 2023
     identifiers:
       - type: other
         value: "arXiv:2307.03788"

@@ -6,7 +6,7 @@
 
 Complete, sorry-free Lean 4 / Mathlib formalization resolving Question 8.2 of Behague, Morrison, and Noel ("Off-Diagonal Commonality of Graphs via Entropy", SIAM J. Discrete Math. 38(3), 2024, 2335–2360; arXiv:2307.03788) affirmatively: the disjoint union C_4 ⊔ C_9 (and more generally C_4 ⊔ C_m for odd m >= 9) is a non-bipartite graph with no isolated vertices, not isomorphic to an odd cycle, that is strongly common over uniform step graphons.
 
-- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom.
+- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Size.** 7 Lean modules (1,251 lines total), including the 127-line standalone specification [`Challenge.lean`](Challenge.lean).
 
@@ -27,19 +27,27 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel & Comparator | Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry`, axioms: `propext`, `Classical.choice`, `Quot.sound`). |
-| Static anti-cheating scan | `files=7 violations=0` (comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, metaprogramming). |
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Static anti-cheating scan | PASS (`files=7 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `2b6aa71bea9737bb…`, `Defs.lean` `d85ae1775f67b3a3…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
-| Independent computational cross-check | [`scripts/verify_strongly_common.py`](scripts/verify_strongly_common.py) |
+| Companion computational sanity check | PASS — [`scripts/verify_strongly_common.py`](scripts/verify_strongly_common.py) (finite/numerical checks accompanying the paper proof, not a formal proof; requires `pip install numpy scipy sympy`). |
 
 ## How to verify
+
+**Prerequisites:**
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
+- **Python 3.10+:** Install required packages: `pip install numpy scipy sympy`.
 
 ```bash
 git clone https://github.com/linh-math-proofs/behague-morrison-noel-strongly-common
 cd behague-morrison-noel-strongly-common
 lake exe cache get   # fetch prebuilt Mathlib .olean files
 lake build
+lake env lean --stdin <<< $'import Solution\n#print axioms BehagueMorrisonNoel230703788.main_target'
+lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
+python3 -m pip install numpy scipy sympy
 python3 scripts/verify_strongly_common.py
 ```
 
@@ -49,7 +57,7 @@ python3 scripts/verify_strongly_common.py
 |---|---|
 | [`NOTE.pdf`](NOTE.pdf) / [`NOTE.tex`](NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
-| [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (AST-identical to `Challenge.lean`) |
+| [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
 | [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |
 | [`Analytic.lean`](Analytic.lean), [`Common.lean`](Common.lean), [`CycleTrace.lean`](CycleTrace.lean), [`Witness.lean`](Witness.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
