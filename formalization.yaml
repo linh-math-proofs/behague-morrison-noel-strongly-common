@@ -2,13 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles (Behague, Morrison, and Noel Question 8.2)"
-  description: >-
-    Complete, sorry-free Lean 4 / Mathlib formalization resolving Question 8.2 of Behague, Morrison,
-    and Noel ("Off-Diagonal Commonality of Graphs via Entropy", SIAM J. Discrete Math. 38(3), 2024, 2335–2360; arXiv:2307.03788)
-    affirmatively: the disjoint union C_4 ⊔ C_9 (and more generally C_4 ⊔ C_m for odd m >= 9) is a
-    non-bipartite graph with no isolated vertices, not isomorphic to an odd cycle, that is strongly
-    common over uniform step graphons.
+  name: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles"
+  description: "Behague, Morrison, and Noel (SIAM J. Discrete Math. 38(3), 2024, Question 8.2) asked whether there exists a non-bipartite strongly common graph not isomorphic to an odd cycle. We answer this question affirmatively by characterizing all strongly common disjoint unions of an even cycle and an odd cycle: for every integer k >= 2 and every odd integer m >= 3, the graph C_2k ⊔ C_m is strongly common if and only if 2k < m. Together with Sidorenko's inequality for even cycles and Versteegen's odd-girth theorem, this classifies all strongly common disjoint unions of two cycles, yielding C_4 ⊔ C_5 as the minimal two-cycle witness beyond single odd cycles. We also record a short spectral-interpolation proof of the Kim-Lee odd-cycle inequality used in the argument."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -17,36 +12,34 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05C35", "05C50"]
+  msc2020: ["05C35", "05C55", "05C50"]
 
 sources:
-  - title: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles: An Answer to a Question of Behague, Morrison, and Noel"
+  - title: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles"
     authors:
       - "Linh V. H. Le"
-    id: "url:https://github.com/linh-math-proofs/behague-morrison-noel-strongly-common"
+    id: "url:https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82"
     type: "original-proof"
-    location: "https://github.com/linh-math-proofs/behague-morrison-noel-strongly-common/blob/main/NOTE.pdf"
+    location: "https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82/blob/main/RESEARCH_NOTE.pdf"
     relationship: "other"
-    note: "Accompanying 1-2 page mathematical note NOTE.pdf at the repository root."
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
     license: "Apache-2.0"
   - title: "Off-Diagonal Commonality of Graphs via Entropy"
     authors:
       - "Natalie Behague"
       - "Natasha Morrison"
       - "Jonathan A. Noel"
-    id: "doi:10.1137/23M1625342"
+    id: "arxiv:2307.03788"
     type: "paper"
     location: "https://arxiv.org/abs/2307.03788"
     relationship: "background"
-    note: "SIAM J. Discrete Math. 38(3) (2024), 2335–2360. Poses Question 8.2."
+    note: "SIAM Journal on Discrete Mathematics 38(3) (2024), 2335-2360 (arXiv:2307.03788), Section 8, Question 8.2 asks whether there exists a non-bipartite strongly common graph H not isomorphic to an odd cycle. Answered in the affirmative."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: >-
-    Complete, sorry-free Lean 4 proof over Mathlib alone (axioms propext, Classical.choice, Quot.sound)
-    settling BehagueMorrisonNoel230703788.main_target with answer = true via C_4 ⊔ C_9.
+  scope: "Proves Question82 (with answer := true): there exists a finite simple graph H on Fin n with no isolated vertices that is non-bipartite, not isomorphic to any odd cycle C_{2m+3}, and strongly common over all uniform N-step graphons StepGraphon N (N >= 1), realized by the explicit 13-vertex, 13-edge witness C_4 ⊔ C_9. Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -58,36 +51,33 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
-        - "Gemini (Google DeepMind)"
+        - "Gemini 4 Neon"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "AI-assisted spectral/graphon proof search and Lean 4.35.0 formalization verified with Comparator and NanoDa."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build, leanchecker, and Comparator + NanoDa."
+  notes: "The language model Gemini 4 Neon did the heavy lifting on the proof, simplification, formalization, and prose. The archived Lean proof of Question82 (via C_4 ⊔ C_9) was independently verified via math-check using only standard axioms, and an exact-arithmetic Python script independently cross-checks the m = 9 inequality and lemmas across 41,626 rational step graphons."
 
 fidelity:
-  divergences: "By L^1-density of uniform step graphons for homomorphism densities of finite simple graphs, strong commonality is formalized equivalently over arbitrary N-step symmetric graphons (N >= 1)."
+  divergences: "Three transparent differences between the archived Lean formalization and the Research Note: (1) StepGraphon N encodes uniform N-step graphons rather than general measurable graphons W : [0,1]^2 -> [0,1]; the two formulations are mathematically equivalent by L^1-density of step functions and the L^1 Counting Lemma |t(H, U) - t(H, V)| <= e(H)||U - V||_1. (2) Question82 includes an explicit no-isolated-vertices clause (∀ v, ∃ w, H.Adj v w) to exclude the trivial loophole C_5 ⊔ K_1 (isolated vertices do not affect t(H, W) or e(H)). (3) The Lean formalization proves Question82 using the explicit witness C_4 ⊔ C_9 and the static least-eigenvalue bound mu >= -1/2 (quad_lower and lemma6), whereas the Research Note proves the sharper general characterization Theorem 1 (C_{2k} ⊔ C_m is strongly common iff 2k < m, yielding the minimal two-cycle witness C_4 ⊔ C_5) via dynamic Weyl eigenvalue coupling mu >= -lambda_max(A) and an explicit 2-step counterexample for 3 <= m < 2k."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Audited against Behague, Morrison, and Noel (SIDMA 2024, Section 8, Question 8.2)."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "BehagueMorrisonNoel230703788"
   statements:
-    - source: "Question 8.2: existence of a non-bipartite strongly common graph with no isolated vertices other than an odd cycle"
+    - source: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles"
       lean: "BehagueMorrisonNoel230703788.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved affirmatively (answer = true) in Solution.lean using witness = C_4 ⊔ C_9."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
-acknowledgements: >-
-  Question 8.2 was posed by Natalie Behague, Natasha Morrison, and Jonathan A. Noel (2024). Built on
-  Lean 4 and Mathlib.
+acknowledgements: "Built on Lean 4 and Mathlib."

@@ -1,7 +1,8 @@
-# Review guide: Non-Bipartite Strongly Common Graphs Beyond Odd Cycles (Behague, Morrison, and Noel Question 8.2)
+# Review guide: Non-Bipartite Strongly Common Graphs Beyond Odd Cycles
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24878076](https://doi.org/10.5281/zenodo.24878076)
 - **Source problem:** [arXiv:2307.03788](https://arxiv.org/abs/2307.03788)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `BehagueMorrisonNoel230703788.main_target`
 - **Exported answer/definition(s):** `BehagueMorrisonNoel230703788.answer`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -155,10 +156,29 @@ end BehagueMorrisonNoel230703788
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 proof over Mathlib alone (axioms propext, Classical.choice, Quot.sound) settling BehagueMorrisonNoel230703788.main_target with answer = true via C_4 ⊔ C_9.
-- **Statement divergences from source paper:** By L^1-density of uniform step graphons for homomorphism densities of finite simple graphs, strong commonality is formalized equivalently over arbitrary N-step symmetric graphons (N >= 1).
+| Lean | Paper |
+|---|---|
+| `BehagueMorrisonNoel230703788.StepGraphon` | Uniform N-step graphon: symmetric matrix W in [0, 1]^{N x N} (diagonal entries allowed) |
+| `BehagueMorrisonNoel230703788.StepGraphon.compl` | Complementary step graphon 1 - W |
+| `BehagueMorrisonNoel230703788.homDensity` | Homomorphism density t(H, W) = N^{-v(H)} sum_{f : V(H) -> [N]} prod_{uv in E(H)} W(f(u), f(v)) |
+| `BehagueMorrisonNoel230703788.StronglyCommon` | Strongly common graph (Definition 1.3 of Behague-Morrison-Noel): e(H) > 0 and t(H, W) + t(H, 1-W) >= t(K_2, W)^{e(H)} + t(K_2, 1-W)^{e(H)} |
+| `BehagueMorrisonNoel230703788.Question82` | Question 8.2 of Behague-Morrison-Noel: existence of a non-bipartite strongly common graph without isolated vertices that is not an odd cycle |
+| `BehagueMorrisonNoel230703788.nmat` | Normalized symmetric matrix A = (1/N) W (and B = nmat W.compl = J - A) |
+| `BehagueMorrisonNoel230703788.edens` | Edge density p = t(K_2, W) = N^{-2} sum_{i,j} W_{ij} = u^T A u |
+| `BehagueMorrisonNoel230703788.odd_cycle_ineq` | Lemma 2 (Kim-Lee odd-cycle inequality) instantiated at m = 9: tr(A^9) + tr((J - A)^9) >= p^9 + (1 - p)^9 |
+| `BehagueMorrisonNoel230703788.spec_bounds` | Static specialization (mu >= -1/2) of Lemma 3 at k = 2, m = 9: tr(B^4) >= q^4, tr(B^9) + tr(B^4)/32 >= q^9 + q^4/32, and tr(B^9) + tr(B^2)/128 >= q^9 + q^2/128 |
+| `BehagueMorrisonNoel230703788.main_ineq` | Theorem 1 in matrix form for k = 2, m = 9: tr(A^4) tr(A^9) + tr(B^4) tr(B^9) >= p^{13} + q^{13} |
+| `BehagueMorrisonNoel230703788.witness` | Explicit witness graph H = C_4 ⊔ C_9 on Fin 13 (k = 2, m = 9 instance of Theorem 1) |
+| `BehagueMorrisonNoel230703788.answer` | Boolean witness true (affirmative answer to Question 8.2) |
+| `BehagueMorrisonNoel230703788.main_target` | Affirmative resolution of Question 8.2 (Question82) |
+
+- **Formalized scope:** Proves Question82 (with answer := true): there exists a finite simple graph H on Fin n with no isolated vertices that is non-bipartite, not isomorphic to any odd cycle C_{2m+3}, and strongly common over all uniform N-step graphons StepGraphon N (N >= 1), realized by the explicit 13-vertex, 13-edge witness C_4 ⊔ C_9. Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+- **Mechanization boundary:** The affirmative resolution of Question 8.2 (Question82, with answer := true) over uniform step graphons is formally verified in Lean using only standard axioms via the explicit 13-vertex witness C_4 ⊔ C_9 (Defs.lean, Common.lean, CycleTrace.lean, Witness.lean, Analytic.lean, Solution.lean), covering the cycle-trace and disjoint-union density identities, the m = 9 Kim-Lee odd-cycle inequality via trace differentiation and Cauchy-Schwarz, the static eigenvalue bound mu >= -1/2, the spectral deficit bounds, the scalar polynomial closure, and all graph side conditions (no isolated vertices, non-bipartiteness, non-isomorphism to any odd cycle). The L^1-density / Counting Lemma equivalence between uniform step graphons and measurable graphons, the generalized dynamic Weyl-coupling proof of sufficiency for all 2k < m (including the minimal two-cycle witness C_4 ⊔ C_5), and the 2-step counterexample proving necessity for 3 <= m < 2k are proved analytically in prose in the Research Note.
+- **Statement divergences from source paper:** Three transparent differences between the archived Lean formalization and the Research Note: (1) StepGraphon N encodes uniform N-step graphons rather than general measurable graphons W : [0,1]^2 -> [0,1]; the two formulations are mathematically equivalent by L^1-density of step functions and the L^1 Counting Lemma |t(H, U) - t(H, V)| <= e(H)||U - V||_1. (2) Question82 includes an explicit no-isolated-vertices clause (∀ v, ∃ w, H.Adj v w) to exclude the trivial loophole C_5 ⊔ K_1 (isolated vertices do not affect t(H, W) or e(H)). (3) The Lean formalization proves Question82 using the explicit witness C_4 ⊔ C_9 and the static least-eigenvalue bound mu >= -1/2 (quad_lower and lemma6), whereas the Research Note proves the sharper general characterization Theorem 1 (C_{2k} ⊔ C_m is strongly common iff 2k < m, yielding the minimal two-cycle witness C_4 ⊔ C_5) via dynamic Weyl eigenvalue coupling mu >= -lambda_max(A) and an explicit 2-step counterexample for 3 <= m < 2k.
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines StepGraphon, homDensity, StronglyCommon, and Question82, and Common.lean introduces the normalized matrix nmat W = W / N and edge density edens W. CycleTrace.lean proves cycle_sum_eq_trace identifying closed-walk sums with matrix power traces, and Witness.lean proves multiplicativity of homDensity over disjointUnionGraph, specializes it to witness = C_4 ⊔ C_9 (witness_homDensity and witness_edgeCount), and checks witness_no_isolated, witness_not_bipartite, and witness_not_cycle. Analytic.lean proves the m = 9 odd-cycle inequality odd_cycle_ineq by differentiating tr((t J - A)^9) and applying Cauchy-Schwarz, bounds all eigenvalues below by -1/2 in quad_lower, derives the C_4-surplus deficit bounds in spec_bounds, and closes tr(A^4) tr(A^9) + tr(B^4) tr(B^9) >= p^{13} + q^{13} in main_ineq via lemma6 and scalar_main. Solution.lean combines Analytic.lean and Witness.lean to establish witness_stronglyCommon, question82_true, and main_target.
 
 Total Lean source: **7 modules** (**1,251 lines**).
 
@@ -177,7 +197,7 @@ Total Lean source: **7 modules** (**1,251 lines**).
 - **Static forbidden-token scan:** `files=7 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
 - **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
-- **Companion numerical/finite sanity check:** [`scripts/verify_strongly_common.py`](scripts/verify_strongly_common.py) (requires `pip install numpy scipy sympy`) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
+- **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py), [`scripts/verify_strongly_common.py`](scripts/verify_strongly_common.py) (requires `pip install numpy scipy sympy`) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 
 ## 5. Trust base and axioms

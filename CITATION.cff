@@ -1,21 +1,32 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
-title: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles (Behague, Morrison, and Noel Question 8.2)"
+title: "Non-Bipartite Strongly Common Graphs Beyond Odd Cycles"
 version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "Complete, sorry-free Lean 4 / Mathlib formalization resolving Question 8.2 of Behague, Morrison, and Noel (\"Off-Diagonal Commonality of Graphs via Entropy\", SIAM J. Discrete Math. 38(3), 2024, 2335–2360; arXiv:2307.03788) affirmatively: the disjoint union C_4 ⊔ C_9 (and more generally C_4 ⊔ C_m for odd m >= 9) is a non-bipartite graph with no isolated vertices, not isomorphic to an odd cycle, that is strongly common over uniform step graphons."
+abstract: "Behague, Morrison, and Noel (SIAM J. Discrete Math. 38(3), 2024, Question 8.2) asked whether there exists a non-bipartite strongly common graph not isomorphic to an odd cycle. We answer this question affirmatively by characterizing all strongly common disjoint unions of an even cycle and an odd cycle: for every integer k >= 2 and every odd integer m >= 3, the graph C_2k ⊔ C_m is strongly common if and only if 2k < m. Together with Sidorenko's inequality for even cycles and Versteegen's odd-girth theorem, this classifies all strongly common disjoint unions of two cycles, yielding C_4 ⊔ C_5 as the minimal two-cycle witness beyond single odd cycles. We also record a short spectral-interpolation proof of the Kim-Lee odd-cycle inequality used in the argument."
 license: "Apache-2.0"
-repository-code: "https://github.com/linh-math-proofs/behague-morrison-noel-strongly-common"
-date-released: "2026-12-11"
+repository-code: "https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82"
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.24878076"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24878076"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
   - "Lean 4"
   - "Mathlib"
   - "formal verification"
+  - "strongly common graphs"
+  - "common graphs"
+  - "graphons"
+  - "homomorphism density"
+  - "Ramsey multiplicity"
+  - "spectral graph theory"
 references:
   - type: article
     title: "Off-Diagonal Commonality of Graphs via Entropy"

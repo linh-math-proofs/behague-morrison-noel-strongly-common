@@ -1,7 +1,6 @@
-name = "behague_strongly_common"
+name = "proof_ws"
 version = "0.1.0"
-keywords = ["math"]
-defaultTargets = ["Defs", "Analytic", "Common", "CycleTrace", "Witness", "Challenge", "Solution"]
+defaultTargets = ["Defs", "Analytic", "Common", "CycleTrace", "Witness", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -34,9 +33,9 @@ name = "Witness"
 roots = ["Witness"]
 
 [[lean_lib]]
-name = "Challenge"
-roots = ["Challenge"]
-
-[[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
