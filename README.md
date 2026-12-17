@@ -8,8 +8,11 @@
 **Source Problem:** [arXiv:2307.03788](https://arxiv.org/abs/2307.03788)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md) · [Palomar Registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1)
 
-> [!TIP]
-> **Start here for the quick idea:** Read the 1-page visual [**Overview**](OVERVIEW.pdf) first, then the full proof in [**Research Note**](RESEARCH_NOTE.pdf).
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24813720)
 
 Behague, Morrison, and Noel (SIAM J. Discrete Math. 38(3), 2024, Question 8.2) asked whether there exists a non-bipartite strongly common graph not isomorphic to an odd cycle. We answer this question affirmatively by characterizing all strongly common disjoint unions of an even cycle and an odd cycle: for every integer k >= 2 and every odd integer m >= 3, the graph C_{2k} ⊔ C_m is strongly common if and only if 2k < m. Together with Sidorenko's inequality for even cycles and Versteegen's odd-girth theorem, this classifies all strongly common disjoint unions of two cycles, yielding C_4 ⊔ C_5 as the minimal two-cycle witness beyond single odd cycles. We also record a short spectral-interpolation proof of the Kim-Lee odd-cycle inequality used in the argument.
 
@@ -84,7 +87,7 @@ python3 scripts/verify_strongly_common.py
 
 | path | what |
 |---|---|
-| [`OVERVIEW.pdf`](OVERVIEW.pdf) | Short standalone Overview of the result, obstruction, and proof mechanism |
+| [`OVERVIEW.pdf`](OVERVIEW.pdf) / [`OVERVIEW.tex`](OVERVIEW.tex) | Short standalone Overview of the result, obstruction, and proof mechanism |
 | [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) / [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) | Complete self-contained Research Note (PDF and LaTeX source) |
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
 | [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |

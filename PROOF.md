@@ -3,7 +3,8 @@
 - **Author:** Linh V. H. Le (`Unaffiliated, USA`, ORCID `0009-0009-4743-5806`)
 - **Repository:** <https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82>
 - **Source problem:** arXiv:2307.03788
-- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.24878076>
+- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.24813720>
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-05-000002](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1)
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
@@ -140,7 +141,7 @@ Since $0 < \delta < 1$, $2k - m \ge 1$, and $p^m + q^m < (p + q)^m = 1$, we obta
 
 ## Verification and Acknowledgments
 
-The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.24878076>. Specifically, the archived formalization verifies the affirmative resolution of Question~8.2 via the explicit witness $C_4 \sqcup C_9$ (using the static least-eigenvalue specialization $\mu \ge -1/2$), while the full characterization of $C_{2k} \sqcup C_m$ for all $k \ge 2$ and odd $m \ge 3$ in Theorem~(thm:main) is proved analytically above.
+The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.24878076>. Specifically, the archived formalization verifies the affirmative resolution of Question~8.2 via the explicit witness $C_4 \sqcup C_9$ (using the static least-eigenvalue specialization $\mu \ge -1/2$), while the full characterization of $C_{2k} \sqcup C_m$ for all $k \ge 2$ and odd $m \ge 3$ in Theorem~(thm:main) is proved analytically above. The formalization is independently verified and registered in the Palomar Registry (`PALOMAR-2026-12-05-000002`, <https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1>).
 
 ## References
 

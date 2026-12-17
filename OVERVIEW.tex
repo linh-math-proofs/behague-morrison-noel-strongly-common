@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Overview: Non-Bipartite Strongly Common Graphs Beyond Odd Cycles},
+  pdfauthor={Linh V. H. Le}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+
+\begin{document}
+
+{\Large\bfseries Non-Bipartite Strongly Common Graphs Beyond Odd Cycles}\\[2pt]
+{\normalsize Linh V.\ H.\ Le \quad (\href{mailto:vhlinhle@gmail.com}{vhlinhle@gmail.com}) \hfill \emph{Research Note Overview}}
+
+\vspace{4pt}
+\hrule
+\vspace{5pt}
+
+\textbf{Result.}
+Behague, Morrison, and Noel (\emph{SIAM J.\ Discrete Math.}, 2024, Question~8.2) asked whether any non-bipartite graph $H$ without isolated vertices other than an odd cycle is \emph{strongly common}: $t(H,W) + t(H,1-W) \ge t(K_2,W)^{e(H)} + t(K_2,1-W)^{e(H)}$ for every graphon $W$. We answer affirmatively by characterizing all disjoint unions of an even cycle and an odd cycle:
+\[
+  \boxed{\;\text{For } k \ge 2 \text{ and odd } m \ge 3,\qquad
+  C_{2k} \sqcup C_m \text{ is strongly common} \iff 2k < m.\;}
+\]
+With Sidorenko's inequality ($C_{2k} \sqcup C_{2\ell}$) and Versteegen's odd-girth theorem ($C_{m_1} \sqcup C_{m_2}$), this classifies all strongly common two-cycle unions; $C_4 \sqcup C_5$ ($9$ vertices, $9$ edges) is the minimal witness in this family.
+
+\textbf{The Barrier.}
+Known strongly common graphs were previously limited to Sidorenko bipartite graphs and single odd cycles (Goodman; Behague--Morrison--Noel; Kim--Lee), while Chen--Ma and Versteegen ruled out every odd-girth non-cycle via small perturbations of constant graphons. Even-girth graphs evade such perturbations. For a uniform $N$-step graphon $W \in [0,1]^{N\times N}$, set $A = \frac{1}{N}W$, $J = uu^{\mathsf T}$ ($\|u\|_2 = 1$), $B = J - A$, edge densities $p = t(K_2,W)$ and $q = 1 - p$, and cycle densities $a_r = \operatorname{tr}(A^r) = t(C_r,W)$, $b_r = \operatorname{tr}(B^r) = t(C_r,1-W)$. In $a_{2k}a_m + b_{2k}b_m$, an odd-cycle deficit $\varepsilon = q^m - b_m > 0$ in colour $B$ shifts mass onto $A$ at a net shortfall $\varepsilon(q^{2k} - p^{2k})$.
+
+\textbf{Key Mechanism: Dynamic Weyl Coupling.}
+Since $A + B = uu^{\mathsf T} \succeq 0$, every eigenvalue $\mu$ of $B$ satisfies $\mu \ge -\lambda$, where $\lambda = \lambda_{\max}(A)$ simultaneously lifts $a_{2k} \ge \lambda^{2k}$. When $\lambda \ge q$, this gives $a_{2k} \ge \lambda^{2k} \ge q^{2k}$, making the shortfall $\varepsilon(q^{2k} - \lambda^{2k}) \le 0$ immediate. For $\lambda < q$, evaluating $\phi_r(x) = x^r(x^{m-r} + \lambda^{m-r}) \ge 0$ on $[-\lambda,\infty)$ for $r \in \{2, 2k\}$ yields both $\varepsilon \le \lambda^{m-2k}\beta$ (with $\beta = b_{2k} - q^{2k}$) and $b_m \ge q^m - \lambda^{m-2}pq$, closing the remaining case directly:
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\footnotesize, inner sep=5pt, fill=black!3},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+  \node[box, text width=4.4cm] (kl) {\textbf{Linear Interpolation}\\[2pt]Jensen on $\frac{d}{dt}\operatorname{tr}((tJ - A)^m)$\\[1pt]$\Longrightarrow\; a_m + b_m \ge p^m + q^m$};
+  \node[box, text width=4.75cm, right=0.35cm of kl] (weyl) {\textbf{Dynamic Weyl Coupling}\\[2pt]$A + B = uu^{\mathsf T} \succeq 0 \Rightarrow \mu_j(B) \ge -\lambda$\\[1pt]and $a_{2k} \ge \lambda^{2k}$ ($\lambda = \lambda_{\max}(A)$)};
+  \node[box, text width=5.25cm, right=0.35cm of weyl] (pay) {\textbf{Deficit Pay-Off ($2k < m$)}\\[2pt]$\phi_r(x) = x^m + \lambda^{m-r}x^r \ge 0$ ($r = 2, 2k$)\\[1pt]$\Longrightarrow\; \beta b_m \ge \varepsilon(q^{2k} - \lambda^{2k})$};
+  \node[box, text width=15.5cm, below=0.42cm of weyl, fill=black!6] (thm) {\textbf{Sharp Threshold:}\quad
+    $2k < m \implies a_{2k}a_m + b_{2k}b_m \ge p^{2k+m} + q^{2k+m}$\\[2pt]
+    $3 \le m < 2k \implies$ violated by a $2$-step graphon with spectra $(p,\delta)$ and $(q,-\delta)$.};
+  \draw[arr] (kl.east) -- (weyl.west);
+  \draw[arr] (weyl.east) -- (pay.west);
+  \draw[arr] (kl.south) -- (kl.south |- thm.north);
+  \draw[arr] (weyl.south) -- (weyl.south |- thm.north);
+  \draw[arr] (pay.south) -- (pay.south |- thm.north);
+\end{tikzpicture}
+\end{center}
+
+Differentiating $\operatorname{tr}((tJ - A)^m)$ on $[0,1]$ also yields a three-line proof of the Kim--Lee odd-cycle inequality without Schur convexity. For $3 \le m < 2k$, a symmetric $2$-step matrix with $p = 1/4$ and $\delta = \frac{1}{4}(q^{2k} - p^{2k})$ gives an explicit violation.
+
+\textbf{Trust Boundary.}
+The Research Note proof is purely analytic (step-graphon $L^1$ Counting Lemma, spectral theorem, Rayleigh quotients, Jensen's inequality), with no computer casework. An independent Lean formalization using standard axioms only (\url{https://doi.org/10.5281/zenodo.24878076}) verifies the affirmative answer to Question~8.2 via $C_4 \sqcup C_9$ (using the static bound $\mu \ge -1/2$); the full $(k, m)$ characterization and minimal two-cycle witness $C_4 \sqcup C_5$ are proved analytically in the Research Note. Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1}{\texttt{PALOMAR-2026-12-05-000002}}.
+
+\end{document}
