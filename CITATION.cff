@@ -10,12 +10,15 @@ authors:
 abstract: "Behague, Morrison, and Noel (SIAM J. Discrete Math. 38(3), 2024, Question 8.2) asked whether there exists a non-bipartite strongly common graph not isomorphic to an odd cycle. We answer this question affirmatively by characterizing all strongly common disjoint unions of an even cycle and an odd cycle: for every integer k >= 2 and every odd integer m >= 3, the graph C_2k ⊔ C_m is strongly common if and only if 2k < m. Together with Sidorenko's inequality for even cycles and Versteegen's odd-girth theorem, this classifies all strongly common disjoint unions of two cycles, yielding C_4 ⊔ C_5 as the minimal two-cycle witness beyond single odd cycles. We also record a short spectral-interpolation proof of the Kim-Lee odd-cycle inequality used in the argument."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82"
-date-released: "2026-12-16"
-doi: "10.5281/zenodo.24878076"
+date-released: "2026-12-17"
+doi: "10.5281/zenodo.24813720"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24878076"
+    value: "10.5281/zenodo.24813720"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1"
+    description: "Palomar Registry of Lean-verified mathematics (PALOMAR-2026-12-05-000002)"
 keywords:
   - "mathematics"
   - "Lean 4"

@@ -1,11 +1,15 @@
 # Non-Bipartite Strongly Common Graphs Beyond Odd Cycles
 
-[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82/actions/workflows/palomar-preflight.yml)
+[![Palomar Verified (PALOMAR-2026-12-05-000002)](https://img.shields.io/badge/Palomar-Verified-2ea44f)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1) [![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/behague-morrison-noel-2307-03788-q82/actions/workflows/palomar-preflight.yml)
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24878076](https://doi.org/10.5281/zenodo.24878076)  
+**Palomar Registry (Lean-verified):** [PALOMAR-2026-12-05-000002](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24813720](https://doi.org/10.5281/zenodo.24813720)  
 **Source Problem:** [arXiv:2307.03788](https://arxiv.org/abs/2307.03788)  
-**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md) · [Palomar Registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1)
+
+> [!TIP]
+> **Start here for the quick idea:** Read the 1-page visual [**Overview**](OVERVIEW.pdf) first, then the full proof in [**Research Note**](RESEARCH_NOTE.pdf).
 
 Behague, Morrison, and Noel (SIAM J. Discrete Math. 38(3), 2024, Question 8.2) asked whether there exists a non-bipartite strongly common graph not isomorphic to an odd cycle. We answer this question affirmatively by characterizing all strongly common disjoint unions of an even cycle and an odd cycle: for every integer k >= 2 and every odd integer m >= 3, the graph C_{2k} ⊔ C_m is strongly common if and only if 2k < m. Together with Sidorenko's inequality for even cycles and Versteegen's odd-girth theorem, this classifies all strongly common disjoint unions of two cycles, yielding C_4 ⊔ C_5 as the minimal two-cycle witness beyond single odd cycles. We also record a short spectral-interpolation proof of the Kim-Lee odd-cycle inequality used in the argument.
 
@@ -50,6 +54,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
+| Palomar Registry | VERIFIED — independently re-checked and registered as [`PALOMAR-2026-12-05-000002`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000002&version=1). |
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=7 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `2b6aa71bea9737bb…`, `Defs.lean` `d85ae1775f67b3a3…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
@@ -118,7 +123,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Non-Bipartite Strongly Common Graphs Beyond Odd Cycles},
   year         = {2026},
-  doi          = {10.5281/zenodo.24878076},
-  url          = {https://doi.org/10.5281/zenodo.24878076}
+  doi          = {10.5281/zenodo.24813720},
+  url          = {https://doi.org/10.5281/zenodo.24813720}
 }
 ```
